@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Roster Ledger</title>
+  <link rel="stylesheet" href="style.css">
+  <main>
+    <header>
+      <span>People operations</span>
+      <h1>Roster Ledger</h1>
+      <p>Manage assignments and trace how a role changed over time.</p>
+    </header>
+    <div class="layout">
+      <section>
+        <div class="bar">
+          <h2>Directory</h2>
+          <button id="new">Add employee</button>
+        </div>
+        <label>
+          Find a person, role or department<input id="search" type="search">
+        </label>
+        <div id="list"></div>
+      </section>
+      <section>
+        <h2 id="heading">New employee</h2>
+        <form id="edit">
+          <label>
+            Name<input id="name" required maxlength="80">
+          </label>
+          <label>
+            Role<input id="role" required maxlength="80">
+          </label>
+          <label>
+            Department
+            <select id="department">
+              <option>Studio</option>
+              <option>Operations</option>
+              <option>Research</option>
+            </select>
+          </label>
+          <button>Save record</button>
+        </form>
+        <p role="status" id="status"></p>
+        <h2>Change history</h2>
+        <ol id="history"></ol>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</html>
