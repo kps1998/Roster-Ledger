@@ -1,5 +1,15 @@
 # Roster Ledger
 
+## Roster Handoff
+
+[Open the browser review tool](wwwroot/review.html) and choose the built-in example. For your own review, provide a current and proposed UTF-8 CSV with `id,name,department,role`. The ID identifies the same person in both files. Each snapshot supports up to 5,000 records. Whitespace around field values is trimmed.
+
+Approve joins, departures, transfers and edits one at a time. Search or filter the proposals and see the effect of your approvals on department headcount. Export the approved roster as CSV. The JSON decision log includes approvals and before-and-after headcounts. It omits names unless you select them and includes IDs, departments and roles.
+
+Files are processed locally. Treat exports as personnel data. The CSV export prefixes formula-like values with an apostrophe for spreadsheet use. Use the JSON decision log with names enabled if exact values for approved changes matter. Run `node tests/review.cjs` for import, decision and export checks.
+
+## Original .NET directory demonstration
+
 A local employee directory with an inspectable change history. A revision check prevents one editor from silently overwriting a colleague's newer change.
 
 ![Directory editor with fictional fixture data and revision history](docs/preview.png)

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roster Handoff | Roster Ledger</title><meta name="description" content="Review team roster updates locally and export only approved changes.">
+<link rel="stylesheet" href="review.css"><script defer src="review-model.js"></script><script defer src="review.js"></script></head>
+<body><main>
+<header><strong class="brand">Roster Ledger</strong><h1>Roster Handoff</h1><p>Review a proposed staffing update. Approve each join, departure or transfer, see how it changes headcounts, and export the approved roster.</p></header>
+<form id="compare">
+  <div class="files">
+    <label>Current roster <input id="before" type="file" accept=".csv,text/csv"></label>
+    <label>Proposed roster <input id="after" type="file" accept=".csv,text/csv"></label>
+  </div>
+  <p class="hint">Use UTF-8 CSV with <code>id,name,department,role</code>. Each person needs a stable ID. Both files stay in this tab.</p>
+  <button type="submit">Compare rosters</button> <button id="sample" type="button" class="secondary">Try an example</button>
+  <p id="error" role="alert"></p>
+</form>
+<section id="report" hidden>
+  <div class="section-head"><h2>Proposed changes</h2><p id="progress" role="status"></p></div>
+  <div class="filters">
+    <label>Find by name or ID<input type="search" id="search"></label>
+    <label>Change type<select id="kind"><option value="">All types</option><option>Join</option><option>Leave</option><option>Transfer</option><option>Edit</option></select></label>
+  </div>
+  <div id="changes"></div>
+  <nav class="pages" aria-label="Change pages"><button id="previous" type="button" class="secondary">Previous</button><p id="page-info" role="status"></p><button id="next" type="button" class="secondary">Next</button></nav>
+  <h2>Headcount after approvals</h2>
+  <table id="impact"><thead><tr><th scope="col">Department</th><th scope="col">Current</th><th scope="col">After approvals</th><th scope="col">Change</th></tr></thead><tbody></tbody></table>
+  <div class="exports">
+    <button id="csv" type="button">Download approved roster</button>
+    <button id="json" type="button" class="secondary">Download decision log</button>
+    <label class="check"><input id="include-names" type="checkbox"> Include names in decision log</label>
+  </div>
+  <p class="hint">The roster CSV always includes names. Formula-like cells get a leading apostrophe. The decision log omits names by default and still includes IDs, departments and roles.</p>
+</section></main></body></html>

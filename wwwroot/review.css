@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#272943;--paper:#f2f2fb;--primary:#35366e;--line:#c8c8e2}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Instrument Sans",system-ui,sans-serif}
+main{max-width:66rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem}
+header{border-bottom:1px solid var(--line);margin-bottom:1rem;padding-bottom:.5rem}
+h1{font:500 clamp(3rem,8vw,6rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;margin:.3em 0}
+header p{max-width:42rem}
+a{color:var(--primary);font-weight:700}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.files label{display:grid;gap:.45rem;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:8px;font-weight:700}
+input{min-width:0;max-width:100%;font:inherit}
+.hint{color:#4d4e68}
+button{border:1px solid var(--primary);border-radius:6px;background:var(--primary);color:white;padding:.5rem .7rem;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:white;color:var(--primary)}
+#error{min-height:1.5em;color:#9b201c}
+.section-head,.exports{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between}
+.section-head h2,.section-head p{margin:0}
+header .brand{color:var(--primary)}
+.filters,.pages{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.2rem;margin:.7rem 0}
+.filters label{display:grid;gap:.25rem;font-weight:650}
+.filters input,.filters select{padding:.35rem;border:1px solid #7779a3;border-radius:4px;background:#fff;font:inherit}
+.pages p{margin:0}
+button:disabled{opacity:.55;cursor:default}
+#changes{display:grid;gap:.5rem;margin-top:.75rem}
+.change{background:white;border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;overflow-wrap:anywhere}
+.check{display:flex;align-items:flex-start;gap:.4rem;font-weight:700}
+.check input{margin-top:.36rem}
+.change ul{margin:.35rem 0;padding-left:1.2rem}
+table{border-collapse:collapse;width:100%;margin-bottom:1rem}
+th,td{text-align:left;padding:.45rem;border-block-end:1px solid var(--line);overflow-wrap:anywhere}
+tbody tr:nth-child(odd){background:white}
+.exports{justify-content:flex-start}
+:focus-visible{outline:3px solid #245ec2;outline-offset:2px}
+@media(max-width:620px){.files{grid-template-columns:1fr}th,td{padding:.35rem;font-size:.9rem}}
